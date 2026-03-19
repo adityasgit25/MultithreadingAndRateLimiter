@@ -1,0 +1,20 @@
+Deadlock happens when threads hold locks and wait for each other in a circular dependency.
+One common prevention technique is lock ordering, where all threads acquire locks in the same global order.
+This removes the circular wait condition and prevents deadlock.
+
+| Concept       | Meaning                       |
+| ------------- | ----------------------------- |
+| Deadlock      | Threads stuck waiting forever |
+| Circular Wait | Main cause                    |
+| Lock Ordering | Primary prevention            |
+| tryLock()     | Timeout-based prevention      |
+| Nested Locks  | Common deadlock cause         |
+
+
+Deadlock occurs when threads acquire locks in different orders and wait for each other, creating a circular dependency.
+One common prevention technique is lock ordering, where all threads acquire locks in the same global order,
+which eliminates the circular wait condition.
+
+
+
+

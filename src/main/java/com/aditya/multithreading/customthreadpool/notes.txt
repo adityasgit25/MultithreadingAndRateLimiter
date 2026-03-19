@@ -1,0 +1,64 @@
+A thread pool is a fixed no of threads that take the task one after the
+another, avoiding the resource consumption of again and again creating and
+running the thread, making it more efficient.
+
+Creating threads repeatedly is expensive and can exhaust system resources.
+
+There are fixed number of threads, if there are many tasks, it happens like this:
+Thread Pool
+-----------
+Thread-1
+Thread-2
+Thread-3
+Thread-4
+
+
+Tasks:
+Task1
+Task2
+Task3
+Task4
+Task5
+Task6
+
+
+Task1 -> Thread1
+Task2 -> Thread2
+Task3 -> Thread3
+Task4 -> Thread4
+Task5 -> waits in queue
+Task6 -> waits in queue
+
+
+When a thread finishes:
+Thread1 finishes Task1
+Thread1 picks Task5
+
+Thread2 finishes Task2
+Thread2 picks Task6
+.... it happens like that.
+
+Components inside Thread Pool:
+
+1. Internally the main class is ThreadPoolExecutor.
+ThreadPoolExecutor
+│
+├── Worker Threads
+├── Task Queue (BlockingQueue)
+├── Thread Factory
+├── Rejection Handler
+
+
+
+Also, there are various kinds of thread pools.
+Fixed thread pool: Executors.newFixedThreadPool(5)
+Cached thread pool: Executors.newCachedThreadPool()
+Single thread executor: Executors.newSingleThreadExecutor()
+Scheduled thread pool: Executors.newScheduledThreadPool(2)
+
+Threads repeatedly:
+take task → execute → take next task
+
+
+Actually as it is custom made(CustomThread Pool each and every function of it is custom made), check it out with the
+actual java implementation of those, how are they different from the custom made, there are differences.
